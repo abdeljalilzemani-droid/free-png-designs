@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Etsy SEO Generator | MMMuseDigital</title>
+  <meta name="description" content="Generate Etsy titles, descriptions, tags, and keywords with AI." />
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      margin:0;
+      background:#faf7fb;
+      color:#222;
+    }
+    .wrap{
+      max-width:900px;
+      margin:40px auto;
+      background:#fff;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 8px 30px rgba(0,0,0,.08);
+    }
+    h1{
+      margin-top:0;
+      color:#2d2342;
+    }
+    label{
+      display:block;
+      margin:18px 0 8px;
+      font-weight:bold;
+    }
+    input, textarea, select{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      font-size:16px;
+      box-sizing:border-box;
+    }
+    textarea{min-height:100px;}
+    button{
+      margin-top:20px;
+      background:#2d2342;
+      color:#fff;
+      border:none;
+      padding:14px 22px;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+    }
+    button:hover{opacity:.95;}
+    .result{
+      margin-top:30px;
+      padding:20px;
+      background:#f4eff8;
+      border-radius:14px;
+      white-space:pre-wrap;
+    }
+    .small{
+      color:#666;
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AI Etsy SEO Generator</h1>
+    <p class="small">Create Etsy-ready SEO text for digital products using AI.</p>
+
+    <label>Product type</label>
+    <input id="productType" placeholder="PNG design, SVG file, Sublimation design..." />
+
+    <label>Niche</label>
+    <input id="niche" placeholder="Valentine, Basketball, Teacher, Coquette..." />
+
+    <label>Style</label>
+    <input id="style" placeholder="Retro, Cute, Leopard, Bow, Vintage..." />
+
+    <label>Text on design</label>
+    <input id="quote" placeholder="Example: Love is Patient, I am not" />
+
+    <label>Target audience</label>
+    <input id="audience" placeholder="Teachers, Moms, Basketball fans..." />
+
+    <button onclick="generateSEO()">Generate with AI</button>
+
+    <div id="status" class="result" style="display:none;"></div>
+    <div id="output" class="result" style="display:none;"></div>
+  </div>
+
+  <script>
+    async function generateSEO() {
+      const status = document.getElementById("status");
+      const output = document.getElementById("output");
+
+      status.style.display = "block";
+      output.style.display = "none";
+      status.textContent = "Generating SEO content...";
+
+      const payload = {
+        productType: document.getElementById("productType").value,
+        niche: document.getElementById("niche").value,
+        style: document.getElementById("style").value,
+        quote: document.getElementById("quote").value,
+        audience: document.getElementById("audience").value
+      };
+
+      try {
+        const response = await fetch("/api/etsy-seo", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const text = await response.text();
+
+        status.style.display = "none";
+        output.style.display = "block";
+
+        try {
+          const data = JSON.parse(text);
+
+          let formatted = "";
+          formatted += "TITLE:\n" + (data.title || "") + "\n\n";
+          formatted += "SHORT DESCRIPTION:\n" + (data.short_description || "") + "\n\n";
+          formatted += "TAGS:\n" + (data.tags || []).join(", ") + "\n\n";
+          formatted += "MATERIALS:\n" + (data.materials || []).join(", ") + "\n\n";
+          formatted += "SEO KEYWORDS:\n" + (data.seo_keywords || []).join(", ");
+
+          output.textContent = formatted;
+        } catch {
+          output.textContent = text;
+        }
+      } catch (err) {
+        status.style.display = "none";
+        output.style.display = "block";
+        output.textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
