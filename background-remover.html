@@ -1,1 +1,125 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solid Color Background Remover | MMMuseDigital</title><meta name="description" content="Remove a solid or nearly solid background from a photo or graphic."><link rel="canonical" href="https://free-png-designs.pages.dev/background-remover"><link rel="stylesheet" href="site-tools.css"><meta property="og:type" content="website"><meta property="og:title" content="Solid Color Background Remover"><meta property="og:description" content="Remove a solid or nearly solid background from a photo or graphic."><meta property="og:url" content="https://free-png-designs.pages.dev/background-remover"></head><body><header><nav class="wrap"><a class="logo" href="/">MMMuse<span>Digital</span></a><div class="navlinks"><a href="/#designs">Designs</a><a href="/#resources">Free Tools</a><a href="https://mmmusedigital.etsy.com" class="btn">Shop on Etsy ↗</a></div></nav></header><main class="wrap section"><a href="/">Home</a> / Free resources<section><span class="eyebrow">Creative studio • Free resources</span><h1>Solid Color Background Remover</h1><p class="intro">Remove a solid or nearly solid background from a photo or graphic.</p><div class="work"><label for="file">Choose a PNG or JPG graphic</label><input id="file" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg"><p class="small">Best for flat, solid backgrounds. Click the original preview to select a background color; the top-left pixel is used initially. Maximum 8 million pixels.</p><div class="tool"><div><h3>Original — select color</h3><canvas id="original" hidden></canvas><label for="tolerance">Color tolerance: <span id="tolvalue">35</span></label><input type="range" id="tolerance" min="0" max="180" value="35"><label><input type="checkbox" id="edges" checked> Remove only color connected to image edges</label><div class="actions"><button id="apply" disabled>Remove background</button><button id="save" disabled>Download PNG</button></div><p id="status" role="status" class="status">Choose an image to begin.</p></div><div><h3>Transparent result</h3><canvas id="result" hidden></canvas></div></div></div></section><section class="guide"><h2>How to remove a white or colored background</h2><p>Upload a PNG or JPEG with a flat background. Click a background pixel, adjust tolerance, and select Remove background. The checkerboard indicates transparent areas. Download a PNG once you are satisfied.</p><h2>How is this different from an AI background remover?</h2><p>This free tool removes pixels by color, not by recognizing objects. It works best on simple backgrounds, logos and flat craft graphics. It may leave halos around anti-aliased edges or remove similar foreground colors. Edge-connected mode helps preserve isolated interior details but may leave enclosed background areas. It is not designed for complex photographs, hair or textured backgrounds.</p></section><section class="section"><h2>Explore more free resources</h2><nav class="toolnav"><a href="/png-resizer">Free PNG Resizer</a><a href="/jpg-to-png">Free JPG to PNG Converter</a><a href="/dpi-calculator">Print DPI &amp; Sublimation Size Calculator</a><a href="/free-png-designs">Free Sublimation PNG Designs</a></nav><h3>Need artwork for your next project?</h3><p>Explore digital graphics for teachers, birthdays and game day. Check the listing for formats and licensing.</p><a class="btn" href="https://mmmusedigital.etsy.com">Browse MMMuseDigital on Etsy ↗</a></section></main><footer><div class="wrap foot"><strong>MMMuseDigital</strong><a href="https://mmmusedigital.etsy.com">Etsy shop &amp; contact</a><a href="/">Home</a></div></footer><script>const $=id=>document.getElementById(id);const status=$('status');let img=null,seq=0;function say(s){status.textContent=s}function download(c,name){c.toBlob(b=>{if(!b){say('Could not create the PNG.');return}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);say('PNG download prepared.')},'image/png')}function load(f,done,limit=16000000){let n=++seq;img=null;$('save').disabled=true;if(!f){say('Choose an image.');return}if(f.size>35000000){say('Choose a file smaller than 35 MB.');return}const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);if(n!==seq)return;if(i.naturalWidth*i.naturalHeight>limit){say('Image is too large. Resize it first.');return}img=i;done(i);};i.onerror=()=>{URL.revokeObjectURL(u);if(n===seq)say('Could not open the image.')};i.src=u}const a=$('original'),b=$('result'),ctx=a.getContext('2d',{willReadFrequently:true});let source=null,sample=[255,255,255];$('file').onchange=()=>{source=null;a.hidden=b.hidden=true;$('apply').disabled=true;load($('file').files[0],i=>{a.width=b.width=i.naturalWidth;a.height=b.height=i.naturalHeight;ctx.drawImage(i,0,0);source=ctx.getImageData(0,0,a.width,a.height);sample=Array.from(source.data.slice(0,3));a.hidden=false;$('apply').disabled=false;say(`Selected color: RGB ${sample.join(', ')}. Click another color or remove background.`)},8000000)};a.onclick=e=>{if(!source)return;const r=a.getBoundingClientRect(),x=Math.min(a.width-1,Math.max(0,Math.floor((e.clientX-r.left)*a.width/r.width))),y=Math.min(a.height-1,Math.max(0,Math.floor((e.clientY-r.top)*a.height/r.height)));sample=Array.from(source.data.slice((y*a.width+x)*4,(y*a.width+x)*4+3));$('save').disabled=true;say(`Selected color: RGB ${sample.join(', ')}. Apply to update result.`)};$('tolerance').oninput=()=>{$('tolvalue').textContent=$('tolerance').value;$('save').disabled=true};$('edges').onchange=()=>{$('save').disabled=true};$('apply').onclick=()=>{if(!source)return;try{const w=a.width,h=a.height,N=w*h,t=+$('tolerance').value,arr=new Uint8ClampedArray(source.data),d=source.data;const match=i=>{let p=i*4;return d[p+3]===0||Math.hypot(d[p]-sample[0],d[p+1]-sample[1],d[p+2]-sample[2])<=t};if($('edges').checked){const seen=new Uint8Array(N),q=new Int32Array(N);let head=0,tail=0;function add(i){if(!seen[i]){seen[i]=1;if(match(i))q[tail++]=i}}for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}while(head<tail){const i=q[head++],x=i%w;arr[i*4+3]=0;if(x>0)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<N-w)add(i+w)}}else for(let i=0;i<N;i++)if(match(i))arr[i*4+3]=0;b.getContext('2d').putImageData(new ImageData(arr,w,h),0,0);b.hidden=false;$('save').disabled=false;say('Background processed. Adjust tolerance if needed.')}catch(e){say('Could not process this image. Try a smaller file.')}};$('save').onclick=()=>download(b,'transparent-background.png');</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free AI Background Remover | MMMuseDigital</title><meta name="description" content="Remove image backgrounds with BiRefNet AI or precise color removal. Download transparent PNGs at original size, free and without an account."><link rel="canonical" href="https://free-png-designs.pages.dev/background-remover"><link rel="stylesheet" href="site-tools.css"><meta property="og:type" content="website"><meta property="og:title" content="Free AI Background Remover"><meta property="og:description" content="Remove image backgrounds with BiRefNet AI or precise color removal. Download transparent PNGs at original size, free and without an account."><meta property="og:url" content="https://free-png-designs.pages.dev/background-remover"><style>select{width:100%;padding:10px;border:1px solid #d8d3dc;border-radius:8px;background:white;color:#252238;font:inherit}#addColor,#resetColor{font-size:.85rem;padding:9px 12px}canvas{width:auto!important;max-width:100%;height:auto!important}.ai-panel{padding:20px;background:#f6eff8;border:1px solid #e4d7e8;border-radius:16px;margin:18px 0}.ai-panel h2{margin-top:0}.ai-panel .actions{display:flex;gap:10px;flex-wrap:wrap}.ai-panel progress{width:100%;height:8px;accent-color:#914a75}.ai-panel select{max-width:360px}.ai-panel button{background:#282338;color:white}.ai-panel button:disabled{opacity:.5}.ai-panel .small{margin:8px 0}.ai-panel p[role=status]{overflow-wrap:anywhere}</style></head><body><header><nav class="wrap"><a class="logo" href="/">MMMuse<span>Digital</span></a><div class="navlinks"><a href="/#designs">Designs</a><a href="/#resources">Free Tools</a><a href="https://mmmusedigital.etsy.com" class="btn">Shop on Etsy ↗</a></div></nav></header><main class="wrap section"><a href="/">Home</a> / Free resources<section><span class="eyebrow">Creative studio • Free resources</span><h1>Free AI Background Remover</h1><p class="intro">Remove image backgrounds with BiRefNet AI or precise color removal. Download transparent PNGs at original size, free and without an account.</p><div class="work"><label for="file">Choose a PNG or JPG image</label><input id="file" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg"><section class="ai-panel" aria-labelledby="ai-heading"><h2 id="ai-heading">Automatic AI removal <span style="font-size:.65em;color:#8a4167">BETA</span></h2><p>Let BiRefNet detect the main subject, even on complex backgrounds. Your image stays on your device. The first run downloads about 100–105 MB of model weights plus the runtime; a desktop browser is recommended.</p><label for="backend">Processing device</label><select id="backend"><option value="auto">Automatic (GPU if available, otherwise CPU)</option><option value="webgpu">GPU (768 px mask)</option><option value="wasm">CPU compatibility (512 px mask)</option></select><label for="matte">AI edge style</label><select id="matte"><option value="soft">Natural / soft edges</option><option value="crisp">Crisp edges for graphics</option></select><div class="actions"><button id="aiApply" type="button" disabled>✦ Remove background with AI</button><button type="button" id="aiSave" disabled>Download PNG</button></div><progress id="aiProgress" hidden aria-label="AI processing"></progress><p id="aiStatus" class="small" role="status" aria-live="polite">Choose a photo or design to start.</p><p class="small">If AI misses holes in lettering, use the color tool below. No AI model can guarantee perfect results.</p></section><h2>Manual color removal</h2><p class="small">Best for flat or nearly solid backgrounds. The corner color is selected automatically. Click a background pixel to change it, or add another background shade. Supports up to 25 million pixels (including 4500 × 5400).</p><div class="tool"><div><h3>Original — select color</h3><canvas id="original" hidden></canvas><div class="actions"><button id="addColor" type="button" disabled>Add another color</button><button id="resetColor" type="button" disabled>Reset colors</button></div><p id="colors" class="small"></p><label for="mode">Removal mode</label><select id="mode"><option value="all">All matching colors (including inside letters)</option><option value="edges">Outer background only (protect interior colors)</option></select><label for="tolerance">Color tolerance: <span id="tolvalue">55</span></label><input type="range" id="tolerance" min="0" max="180" value="55"><label for="feather">Edge softness: <span id="softvalue">18</span></label><input type="range" id="feather" min="0" max="70" value="18"><label><input type="checkbox" id="clean" checked> Reduce background color fringe</label><div class="actions"><button id="apply" disabled>Remove background</button><button id="save" disabled>Download PNG</button></div><p id="status" role="status" class="status">Choose an image to begin.</p></div><div><h3>Transparent result</h3><canvas id="result" hidden></canvas></div></div></div></section><section class="guide"><h2>How to remove a white or colored background</h2><p>Upload a PNG or JPEG with a flat background. Click a background pixel, choose a removal mode, adjust tolerance and edge softness, and select Remove background. To remove a second background shade, click Add another color and then select the shade in the original image. The checkerboard indicates transparent areas. Download a PNG once you are satisfied.</p><h2>When should I use color removal instead of AI?</h2><p>The manual mode removes pixels by color, not by recognizing objects. It works best on simple backgrounds, logos and flat craft graphics. It may leave halos around anti-aliased edges or remove similar foreground colors. All matching colors mode removes enclosed background areas, including gaps inside lettering. If your foreground uses the same color, switch to outer background only. Select additional background shades only when needed. The edge softness setting creates partially transparent transition pixels; fringe reduction estimates the original foreground color near those edges. For complex photographs, hair or textured backgrounds, try AI instead.</p><h2>How does the AI tool work?</h2><p>The browser downloads the open-source BiRefNet Lite model from Hugging Face and ONNX Runtime from jsDelivr. Only the model and runtime are downloaded; image processing takes place on your device. The AI estimates a lower-resolution transparency mask and scales it back to the original image size. The original pixels are not resized in the exported PNG. Fine details may be lost; inspect the result before printing.</p><p class="small">AI model: <a href="https://huggingface.co/clevr-tools/birefnet-lite-web" target="_blank" rel="noopener noreferrer">BiRefNet Lite web export (MIT)</a>. Original research: Peng Zheng et al., <a href="https://arxiv.org/abs/2401.03407" target="_blank" rel="noopener noreferrer">Bilateral Reference for High-Resolution Dichotomous Image Segmentation</a>. Runtime: <a href="https://onnxruntime.ai/" target="_blank" rel="noopener noreferrer">ONNX Runtime</a>.</p></section><section class="section"><h2>Explore more free resources</h2><nav class="toolnav"><a href="/png-resizer">Free PNG Resizer</a><a href="/jpg-to-png">Free JPG to PNG Converter</a><a href="/dpi-calculator">Print DPI &amp; Sublimation Size Calculator</a><a href="/free-png-designs">Free Sublimation PNG Designs</a></nav><h3>Need artwork for your next project?</h3><p>Explore digital graphics for teachers, birthdays and game day. Check the listing for formats and licensing.</p><a class="btn" href="https://mmmusedigital.etsy.com">Browse MMMuseDigital on Etsy ↗</a></section></main><footer><div class="wrap foot"><strong>MMMuseDigital</strong><a href="https://mmmusedigital.etsy.com">Etsy shop &amp; contact</a><a href="/">Home</a></div></footer><script>
+const $=id=>document.getElementById(id), a=$('original'), b=$('result'), ctx=a.getContext('2d',{willReadFrequently:true});
+let source=null,samples=[],initial=[],adding=false,seq=0,busy=false;
+const say=s=>$('status').textContent=s;
+function colorText(){ $('colors').textContent='Selected: '+samples.map(c=>'RGB '+c.join(', ')).join(' | '); }
+function dirty(){ $('save').disabled=$('aiSave').disabled=true; }
+function selectCorner(d,w,h){
+ const positions=[0,w-1,(h-1)*w,w*h-1];
+ const colors=positions.filter(i=>d[4*i+3]>0).map(i=>Array.from(d.subarray(i*4,i*4+3)));
+ if(!colors.length)return [255,255,255];
+ return colors.reduce((best,c)=>colors.filter(k=>Math.hypot(...k.map((v,j)=>v-c[j]))<32).length>colors.filter(k=>Math.hypot(...k.map((v,j)=>v-best[j]))<32).length?c:best,colors[0]);
+}
+$('file').onchange=()=>{
+ const f=$('file').files[0],n=++seq;source=null;$('aiStatus').textContent='Loading image…';dirty();a.hidden=b.hidden=true;$('aiApply').disabled=$('apply').disabled=$('addColor').disabled=$('resetColor').disabled=true;adding=false;
+ if(!f){$('aiStatus').textContent='Choose an image to start.';return say('Choose an image.');}if(f.size>60000000)return say('Choose a file smaller than 60 MB.');
+ const u=URL.createObjectURL(f),i=new Image();
+ i.onload=()=>{URL.revokeObjectURL(u);if(n!==seq)return;try{const w=i.naturalWidth,h=i.naturalHeight;if(w*h>25000000||w>16384||h>16384)return say('Image too large. Maximum 25 million pixels.');a.width=w;a.height=h;b.width=w;b.height=h;ctx.drawImage(i,0,0);source=ctx.getImageData(0,0,w,h);initial=selectCorner(source.data,w,h);samples=[initial];colorText();a.hidden=false;$('aiApply').disabled=$('apply').disabled=$('addColor').disabled=$('resetColor').disabled=false;$('aiStatus').textContent='Image ready for AI removal.';say('Image ready. Try AI above, or select a background color.');}catch(e){say('Could not load this image. Try a smaller file.')}};
+ i.onerror=()=>{URL.revokeObjectURL(u);if(n===seq)say('Could not open the image.')};i.src=u;
+};
+$('addColor').onclick=()=>{if(samples.length>=5)return say('Maximum five colors. Reset to start again.');adding=true;say('Click another background shade in the original image.');};
+$('resetColor').onclick=()=>{samples=[initial];adding=false;colorText();dirty();say('Colors reset. Apply to update.');};
+a.onclick=e=>{if(!source||busy)return;const r=a.getBoundingClientRect(),x=Math.min(a.width-1,Math.max(0,Math.floor((e.clientX-r.left)*a.width/r.width))),y=Math.min(a.height-1,Math.max(0,Math.floor((e.clientY-r.top)*a.height/r.height))),p=(y*a.width+x)*4;if(source.data[p+3]===0)return say('Choose a visible background pixel.');const c=Array.from(source.data.subarray(p,p+3));if(adding||e.shiftKey){if(samples.length<5)samples.push(c);}else samples=[c];adding=false;colorText();dirty();say('Color selected. Apply to update.');};
+for(const [id,label] of [['tolerance','tolvalue'],['feather','softvalue']])$(id).oninput=()=>{$(label).textContent=$(id).value;dirty();};
+$('mode').onchange=$('clean').onchange=dirty;
+function process(){
+ const w=a.width,h=a.height,N=w*h,d=source.data,arr=new Uint8ClampedArray(d),t=+$('tolerance').value,f=+$('feather').value,clean=$('clean').checked,outer=$('mode').value==='edges',limit=(t+f)**2;
+ function closest(p){let best=Infinity,k=0;for(let j=0;j<samples.length;j++){const c=samples[j],r=d[p]-c[0],g=d[p+1]-c[1],b=d[p+2]-c[2],v=r*r+g*g+b*b;if(v<best){best=v;k=j;}}return [best,k];}
+ function remove(i){const p=i*4;if(!d[p+3])return;const [dist,k]=closest(p);if(dist>limit)return;const distance=Math.sqrt(dist);if(distance<=t){arr[p+3]=0;return;}if(f===0)return;const alpha=Math.min(1,Math.max(0,(distance-t)/f));arr[p+3]=Math.round(d[p+3]*alpha);if(clean&&alpha>0.04&&alpha<1){const c=samples[k];for(let j=0;j<3;j++)arr[p+j]=Math.round(Math.max(0,Math.min(255,(d[p+j]-c[j]*(1-alpha))/alpha)));}}
+ if(outer){const seen=new Uint8Array(N),q=new Uint32Array(N);let head=0,tail=0;function add(i){if(seen[i])return;seen[i]=1;const p=i*4;if(!d[p+3]||closest(p)[0]<=limit)q[tail++]=i;}for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1);}while(head<tail){const i=q[head++],x=i%w;remove(i);if(x>0)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<N-w)add(i+w);}}
+ else for(let i=0;i<N;i++)remove(i);
+ b.getContext('2d').putImageData(new ImageData(arr,w,h),0,0);b.hidden=false;$('save').disabled=$('aiSave').disabled=false;say(`Background processed at ${w} × ${h} pixels. Check the preview before downloading.`);
+}
+$('apply').onclick=()=>{if(!source||busy)return;busy=true;dirty();$('aiApply').disabled=$('apply').disabled=$('file').disabled=true;say('Processing image…');setTimeout(()=>{try{process();}catch(e){say('Could not process this image. Try a smaller file or a desktop browser.');}finally{busy=false;$('aiApply').disabled=$('apply').disabled=$('file').disabled=false;}},30);};
+$('save').onclick=()=>{b.toBlob(blob=>{if(!blob)return say('Could not create the PNG.');const u=URL.createObjectURL(blob),link=document.createElement('a');link.href=u;link.download='transparent-background.png';link.click();setTimeout(()=>URL.revokeObjectURL(u),30000);say('PNG download prepared.');},'image/png');};
+
+$('aiSave').onclick=()=>$('save').click();
+// AI mode: ONNX model runs locally; no image is sent to a remote endpoint.
+const aiSay = message => $('aiStatus').textContent = message;
+const ORT_BASE='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
+const MODEL_BASE='https://huggingface.co/clevr-tools/birefnet-lite-web/resolve/main/';
+let ortPromise=null, aiSession=null, aiBackend=null;
+async function runtime(){
+ if(!ortPromise) ortPromise=import(ORT_BASE+'ort.webgpu.bundle.min.mjs').then(ort=>{
+   ort.env.wasm.wasmPaths=ORT_BASE;ort.env.wasm.numThreads=1;return ort;
+ }).catch(e=>{ortPromise=null;throw e;});
+ return ortPromise;
+}
+async function getSession(backend){
+ const ort=await runtime(), size=backend==='webgpu'?768:512;
+ if(aiSession && aiBackend===backend) return {ort,session:aiSession,size};
+ if(aiSession){await aiSession.release();aiSession=null;aiBackend=null;}
+ aiSay(`Downloading / loading ${backend==='webgpu'?'GPU':'CPU'} AI model (~${backend==='webgpu'?104:101} MB). Please keep this tab open.`);
+ const url=MODEL_BASE+`birefnet_lite_${size}_fp16w.onnx`;
+ const response=await fetch(url,{credentials:'omit'});
+ if(!response.ok) throw new Error('Model download failed (HTTP '+response.status+')');
+ const bytes=await response.arrayBuffer();
+ aiSay('Initializing the neural network. This may take a while on slower devices.');
+ aiSession=await ort.InferenceSession.create(bytes,{executionProviders:[backend],graphOptimizationLevel:'basic'});
+ aiBackend=backend;return {ort,session:aiSession,size};
+}
+function prepareTensor(ort,size){
+ const small=document.createElement('canvas');small.width=small.height=size;
+ const c=small.getContext('2d',{willReadFrequently:true});
+ // Composite transparent inputs over white for RGB model input.
+ c.fillStyle='#fff';c.fillRect(0,0,size,size);c.drawImage(a,0,0,size,size);
+ const d=c.getImageData(0,0,size,size).data,N=size*size,chw=new Float32Array(3*N),mean=[.485,.456,.406],std=[.229,.224,.225];
+ for(let k=0;k<3;k++)for(let i=0;i<N;i++)chw[k*N+i]=(d[4*i+k]/255-mean[k])/std[k];
+ return new ort.Tensor('float32',chw,[1,3,size,size]);
+}
+function renderAiMask(logits,mw,mh){
+ const mask=document.createElement('canvas');mask.width=mw;mask.height=mh;
+ const mc=mask.getContext('2d');const md=mc.createImageData(mw,mh);
+ const crisp=$('matte').value==='crisp';
+ for(let i=0;i<mw*mh;i++){
+   let probability=1/(1+Math.exp(-logits[i]));
+   if(crisp)probability=Math.max(0,Math.min(1,(probability-.30)/.40));
+   md.data[i*4]=md.data[i*4+1]=md.data[i*4+2]=255;md.data[i*4+3]=Math.round(probability*255);
+ }
+ mc.putImageData(md,0,0);
+ // destination-in multiplies the AI alpha by the image's existing alpha.
+ // Use original image pixels, not model-sized pixels, for the final image.
+ const bc=b.getContext('2d');bc.clearRect(0,0,b.width,b.height);bc.drawImage(a,0,0);
+ bc.save();bc.globalCompositeOperation='destination-in';bc.imageSmoothingEnabled=true;bc.imageSmoothingQuality='high';bc.drawImage(mask,0,0,b.width,b.height);bc.restore();
+ b.hidden=false;$('save').disabled=$('aiSave').disabled=false;
+}
+async function runAi(backend){
+ const {ort,session,size}=await getSession(backend);
+ aiSay('AI is detecting the foreground…');
+ // Allow the status update to paint before starting inference.
+ await new Promise(r=>setTimeout(r,30));
+ const tensor=prepareTensor(ort,size);let out;
+ try{
+   out=await session.run({input_image:tensor});
+   const result=out.output_image;
+   if(!result || !result.dims || result.dims.length!==4 || result.dims[0]!==1 || result.dims[1]!==1)throw new Error('Unexpected AI mask shape');
+   const [,,mh,mw]=result.dims;
+   const logits=await result.getData();
+   if(logits.length!==mw*mh)throw new Error('Unexpected mask data');
+   renderAiMask(logits,mw,mh);
+ }finally{tensor.dispose?.();if(out)for(const t of Object.values(out))t.dispose?.();}
+ return backend;
+}
+$('aiApply').onclick=async()=>{
+ if(!source||busy)return;
+ busy=true;dirty();b.hidden=true;
+ for(const id of ['file','apply','aiApply','backend','matte','addColor','resetColor','mode','clean','tolerance','feather'])$(id).disabled=true;
+ $('aiProgress').hidden=false;
+ try{
+   const choice=$('backend').value;let backend=choice;
+   if(choice==='auto'){
+     try{backend=(navigator.gpu&&await navigator.gpu.requestAdapter())?'webgpu':'wasm';}catch{backend='wasm';}
+   }
+   try{await runAi(backend);}catch(err){
+     if(choice!=='auto'||backend!=='webgpu')throw err;
+     console.warn('GPU AI failed; trying CPU',err);
+     aiSay('GPU unavailable for this model. Trying CPU compatibility (another model download).');
+     if(aiSession){try{await aiSession.release();}catch{}aiSession=null;aiBackend=null;}
+     backend='wasm';await runAi(backend);
+   }
+   aiSay(`AI complete (${backend==='webgpu'?'GPU':'CPU'}). Review the transparent result, then download PNG.`);
+   say(`AI result: ${a.width} × ${a.height} pixels. Use Download PNG below.`);
+ }catch(e){console.error(e);aiSay('AI could not finish: '+String(e?.message||e).slice(0,220)+'. Try CPU mode, a smaller image, or the manual color tool.');say('No AI result was produced.');}
+ finally{busy=false;$('aiProgress').hidden=true;for(const id of ['file','apply','aiApply','backend','matte','addColor','resetColor','mode','clean','tolerance','feather'])$(id).disabled=false;}
+};
+</script></body></html>
