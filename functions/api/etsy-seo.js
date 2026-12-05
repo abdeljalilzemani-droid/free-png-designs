@@ -1,7 +1,7 @@
-const model = '@cf/meta/llama-3.1-8b-instruct';
+const model = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const json = (data, status=200) => Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export function onRequestGet({env}) {
-  return json({version:'2.0',bindingReady:typeof env.AI?.run==='function',model});
+  return json({version:'3.0',bindingReady:typeof env.AI?.run==='function',model});
 }
 function extract(value, depth=0) {
   if(depth>7 || value==null) return null;
