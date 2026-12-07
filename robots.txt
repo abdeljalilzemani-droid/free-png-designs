@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://free-png-designs.pages.dev/sitemap.xml
+Sitemap: https://pnglogic.com/sitemap.xml
