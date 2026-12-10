@@ -25,7 +25,7 @@
   function setup(){
     const style=document.createElement('style');style.textContent=`#pl-consent[hidden]{display:none!important}#pl-consent{position:fixed;z-index:2147483000;bottom:16px;left:16px;max-width:440px;width:calc(100% - 32px);box-sizing:border-box;padding:18px;background:#fff;color:#102c35;border:1px solid #b8d2cb;border-radius:16px;box-shadow:0 10px 40px #102c3533;font:15px/1.5 system-ui,sans-serif}#pl-consent strong{font-size:17px}#pl-consent p{margin:8px 0 12px}#pl-consent .pl-buttons{display:flex;flex-wrap:wrap;gap:8px}#pl-consent button,#pl-cookie-settings{font:600 14px/1.4 system-ui,sans-serif;cursor:pointer;border:1px solid #07856d;border-radius:8px;padding:9px 13px;background:#fff;color:#075e50}#pl-consent button{flex:1}#pl-consent a{color:#075e50;text-decoration:underline}#pl-cookie-settings{display:inline-block;margin:8px;vertical-align:middle}#pl-consent button:focus-visible,#pl-cookie-settings:focus-visible{outline:3px solid #163c64;outline-offset:2px}`;document.head.append(style);
     panel=document.createElement('section');panel.id='pl-consent';panel.setAttribute('aria-label','Analytics privacy choices');panel.hidden=true;
-    panel.innerHTML='<strong>Privacy choices</strong><p>With your permission, PNGLogic uses Google Analytics to understand visits and improve its tools. You can use every tool without analytics cookies. <a href="/privacy-policy">Privacy policy</a>.</p><div class="pl-buttons"><button type="button" data-choice="no">Reject analytics</button><button type="button" data-choice="yes">Accept analytics</button></div>';
+    panel.innerHTML='<strong>Privacy choices</strong><p>With your permission, PNGLogic uses Google Analytics to understand visits and improve the design catalog. You can browse without analytics cookies. <a href="/privacy-policy">Privacy policy</a>.</p><div class="pl-buttons"><button type="button" data-choice="no">Reject analytics</button><button type="button" data-choice="yes">Accept analytics</button></div>';
     document.body.append(panel);panel.addEventListener('click',e=>{const v=e.target.closest('button[data-choice]')?.dataset.choice;if(v)select(v);});
     settings=document.createElement('button');settings.id='pl-cookie-settings';settings.type='button';settings.textContent='Cookie settings';settings.onclick=()=>{panel.hidden=false;panel.querySelector('button').focus();};
     const footer=document.querySelector('footer');if(footer){footer.append(settings);}else{document.body.append(settings);}
@@ -35,7 +35,7 @@
     document.addEventListener('click',e=>{
       const el=e.target instanceof Element?e.target.closest('a,button'):null;if(!el||el.disabled)return;
       if(el.tagName==='A'){
-        try{const u=new URL(el.href,location.href);if(u.hostname==='etsy.com'||u.hostname.endsWith('.etsy.com'))send('etsy_click',{tool_name:tool});}catch{}
+        try{const u=new URL(el.href,location.href);if(u.hostname==='etsy.com'||u.hostname.endsWith('.etsy.com'))send('etsy_click',{page_path:path,product_id:el.dataset.productId||'',destination:u.origin+u.pathname});}catch{}
         if(el.hasAttribute('download'))send('image_download_click',{tool_name:tool});
       }else if(['aiApply','apply','run','go'].includes(el.id))send('tool_action',{tool_name:tool});
       else if(['save','aiSave','download','all'].includes(el.id))send('image_download_click',{tool_name:tool});

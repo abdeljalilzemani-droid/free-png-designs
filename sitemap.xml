@@ -1,225 +1,113 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://pnglogic.com/</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/background-remover</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/ai-image-upscaler</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/ai-etsy-seo</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/png-resizer</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/image-compressor</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/image-cropper</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/webp-to-png</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/png-to-jpg</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/jpg-to-png</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/rotate-image</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/image-color-picker</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/dpi-calculator</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/free-png-designs</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/transparent-png-maker</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/batch-image-resizer</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/image-to-base64</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/svg-to-png</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/image-color-changer</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/add-watermark</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/change-image-dpi</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/pixelate-image</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/blur-image</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/image-border</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/round-image-corners</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/remove-image-metadata</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/png-to-webp</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/jpg-to-webp</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/grayscale-image</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/png-to-svg</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/image-to-pdf</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-sizes</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-4500x5400</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-3000x3000</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-2000x2000</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1080x1080</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1080x1920</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1920x1080</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1280x720</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1000x1500</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1200x628</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1500x500</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-2400x3000</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-3300x4200</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/privacy-policy</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-256x256</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-512x512</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-600x600</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-800x800</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1024x1024</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1200x1200</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1600x1600</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-640x480</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-800x600</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1024x768</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1600x900</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-2560x1440</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-3840x2160</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1080x1350</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1200x1800</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1500x2100</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-1800x2400</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-2400x3600</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-3600x4800</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-2480x3508</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-2550x3300</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/resize-image-to-4200x5400</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/compress-image-to-20kb</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/compress-image-to-50kb</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/compress-image-to-100kb</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/compress-image-to-200kb</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/compress-image-to-500kb</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/compress-image-to-1000kb</loc>
-  </url>
-  <url>
-    <loc>https://pnglogic.com/image-compression-sizes</loc>
-  </url>
+<url><loc>https://pnglogic.com/</loc></url>
+<url><loc>https://pnglogic.com/basketball-mom-png</loc></url>
+<url><loc>https://pnglogic.com/valentine-png</loc></url>
+<url><loc>https://pnglogic.com/teacher-png</loc></url>
+<url><loc>https://pnglogic.com/game-day-png</loc></url>
+<url><loc>https://pnglogic.com/funny-shirt-png</loc></url>
+<url><loc>https://pnglogic.com/seasonal-png</loc></url>
+<url><loc>https://pnglogic.com/coquette-png</loc></url>
+<url><loc>https://pnglogic.com/sublimation-designs</loc></url>
+<url><loc>https://pnglogic.com/designs/valentines-day-png-love-heart-png-pink-coquette-bow-red-checkered-heart-faux-4636418630</loc></url>
+<url><loc>https://pnglogic.com/designs/valentines-day-png-love-png-stacked-love-coquette-bow-leopard-gingham-polka-4636395801</loc></url>
+<url><loc>https://pnglogic.com/designs/valentines-day-png-be-mine-png-coquette-bow-cherry-png-red-gingham-sequin-va-4636387749</loc></url>
+<url><loc>https://pnglogic.com/designs/just-the-girl-version-of-my-dad-png-svg-girl-dad-shirt-black-white-pink-dadd-4556442011</loc></url>
+<url><loc>https://pnglogic.com/designs/known-to-get-a-little-snippy-sometimes-png-svg-funny-hairstylist-quote-haird-4536300145</loc></url>
+<url><loc>https://pnglogic.com/designs/love-png-leopard-coquette-bow-valentines-day-png-camo-checkered-polka-dot-fa-4629233153</loc></url>
+<url><loc>https://pnglogic.com/designs/senior-2027-png-bundle-the-final-chapter-proud-mom-png-football-mom-sublimat-4546236559</loc></url>
+<url><loc>https://pnglogic.com/designs/cozy-season-png-fall-camo-sublimation-design-autumn-leaves-camo-png-hunting-4600551979</loc></url>
+<url><loc>https://pnglogic.com/designs/valentines-day-png-love-png-red-gingham-coquette-bow-candy-cane-heart-hangin-4629965562</loc></url>
+<url><loc>https://pnglogic.com/designs/basketball-mom-png-retro-distressed-varsity-design-for-sublimation-4610702306</loc></url>
+<url><loc>https://pnglogic.com/designs/detroit-stands-with-you-jack-46-png-detroit-skyline-football-helmet-sublimat-4608436846</loc></url>
+<url><loc>https://pnglogic.com/designs/100-days-of-school-bundle-4-png-designs-leopard-camo-coquette-bow-100th-day-4629721046</loc></url>
+<url><loc>https://pnglogic.com/designs/literally-freezing-me-24-7-png-coquette-winter-png-pink-bow-sublimation-desi-4619665978</loc></url>
+<url><loc>https://pnglogic.com/designs/100-days-of-school-png-basketball-coquette-bow-100th-day-of-school-shirt-des-4629267344</loc></url>
+<url><loc>https://pnglogic.com/designs/love-is-patient-i-am-not-png-funny-cross-stitch-valentine-png-embroidery-sam-4628861819</loc></url>
+<url><loc>https://pnglogic.com/designs/game-day-basketball-png-leopard-print-basketball-sublimation-design-basketba-4607034475</loc></url>
+<url><loc>https://pnglogic.com/designs/kentucky-png-retro-varsity-kentucky-sublimation-design-leopard-checkered-ken-4601154383</loc></url>
+<url><loc>https://pnglogic.com/designs/love-you-a-latte-png-valentines-day-coffee-png-espresso-yourself-sublimation-4628444810</loc></url>
+<url><loc>https://pnglogic.com/designs/find-out-who-you-are-and-do-it-on-purpose-png-dolly-parton-inspirational-quo-4565690528</loc></url>
+<url><loc>https://pnglogic.com/designs/in-my-self-love-era-png-valentines-day-coquette-bow-png-red-roses-valentine-4627698278</loc></url>
+<url><loc>https://pnglogic.com/designs/red-heart-png-valentines-day-heart-png-painted-brushstroke-heart-sublimation-4627493761</loc></url>
+<url><loc>https://pnglogic.com/designs/be-mine-png-coquette-bow-valentines-day-png-faux-embroidery-valentine-sublim-4627496214</loc></url>
+<url><loc>https://pnglogic.com/designs/valentine-love-png-bundle-4-coquette-bow-designs-gingham-hearts-leopard-prin-4625749790</loc></url>
+<url><loc>https://pnglogic.com/designs/love-is-patient-i-am-not-png-funny-valentines-day-png-anti-valentine-sublima-4625660002</loc></url>
+<url><loc>https://pnglogic.com/designs/winter-coffee-png-powered-by-coffee-and-cold-weather-coquette-sublimation-de-4624813724</loc></url>
+<url><loc>https://pnglogic.com/designs/valentine-png-bundle-4-shirt-designs-100-days-of-school-basketball-heart-tea-4624793929</loc></url>
+<url><loc>https://pnglogic.com/designs/mascot-basketball-png-retro-varsity-basketball-hoop-sublimation-design-schoo-4608407924</loc></url>
+<url><loc>https://pnglogic.com/designs/it-is-well-with-my-soul-png-svg-preppy-christian-bow-design-trendy-bible-ver-4541140720</loc></url>
+<url><loc>https://pnglogic.com/designs/it-s-okay-if-you-don-t-like-me-svg-png-funny-attitude-quote-shirt-design-pos-4540907891</loc></url>
+<url><loc>https://pnglogic.com/designs/it-s-fine-i-m-fine-everything-is-fine-png-funny-snowman-png-sarcastic-winter-4622381542</loc></url>
+<url><loc>https://pnglogic.com/designs/two-fiddy-png-america-250th-anniversary-shirt-design-1776-2026-sublimation-p-4528918278</loc></url>
+<url><loc>https://pnglogic.com/designs/black-and-gold-hits-different-png-football-sublimation-design-game-day-sport-4547397657</loc></url>
+<url><loc>https://pnglogic.com/designs/and-then-i-just-snapped-png-funny-teacher-shirt-design-leopard-bow-coquette-4620430941</loc></url>
+<url><loc>https://pnglogic.com/designs/scrub-life-png-leopard-nurse-sublimation-design-nurse-life-clipart-iced-coff-4539357336</loc></url>
+<url><loc>https://pnglogic.com/designs/thought-it-didn-t-say-it-i-call-that-growth-png-coquette-leopard-bow-coffee-4619628858</loc></url>
+<url><loc>https://pnglogic.com/designs/book-lover-png-bookish-sublimation-design-vintage-floral-books-png-reading-s-4618768455</loc></url>
+<url><loc>https://pnglogic.com/designs/why-are-you-so-quiet-png-funny-sarcastic-quote-design-introvert-shirt-sublim-4617962368</loc></url>
+<url><loc>https://pnglogic.com/designs/living-the-prayers-i-used-to-pray-png-svg-trendy-christian-religious-file-fa-4537587277</loc></url>
+<url><loc>https://pnglogic.com/designs/teacher-love-inspire-teach-png-svg-leopard-apple-sunglasses-clipart-back-to-4537005850</loc></url>
+<url><loc>https://pnglogic.com/designs/black-and-gold-hits-different-png-football-crown-graffiti-sublimation-design-4576002787</loc></url>
+<url><loc>https://pnglogic.com/designs/funny-winter-svg-png-i-m-cold-but-i-m-being-really-brave-about-it-snowflake-4605170444</loc></url>
+<url><loc>https://pnglogic.com/designs/pour-yourself-a-cup-of-ambition-png-svg-dolly-parton-inspired-retro-country-4564559646</loc></url>
+<url><loc>https://pnglogic.com/designs/thankful-svg-png-retro-varsity-polka-dot-arch-letters-thanksgiving-shirt-des-4588585726</loc></url>
+<url><loc>https://pnglogic.com/designs/basketball-png-leopard-coquette-bow-retro-checkered-basketball-design-basket-4614795278</loc></url>
+<url><loc>https://pnglogic.com/designs/personalized-basketball-mascot-png-custom-team-mascot-design-faux-embroidery-4607573366</loc></url>
+<url><loc>https://pnglogic.com/designs/deviled-eggs-png-count-your-blessings-not-how-many-i-m-eating-funny-thanksgi-4597950004</loc></url>
+<url><loc>https://pnglogic.com/designs/helping-tiny-humans-do-big-things-svg-png-pediatric-nurse-shirt-design-dayca-4534058290</loc></url>
+<url><loc>https://pnglogic.com/designs/habibi-svg-png-jd-habibi-cricut-cut-file-funny-arabic-slang-shirt-design-ara-4612541228</loc></url>
+<url><loc>https://pnglogic.com/designs/habibi-call-me-senator-png-funny-political-shirt-design-arabic-slang-varsity-4612483507</loc></url>
+<url><loc>https://pnglogic.com/designs/breast-cancer-survivor-png-pink-ribbon-sublimation-design-retro-checkered-su-4587378188</loc></url>
+<url><loc>https://pnglogic.com/designs/don-t-make-me-slap-you-with-my-flip-flop-png-svg-funny-summer-beach-quote-tr-4532926636</loc></url>
+<url><loc>https://pnglogic.com/designs/take-it-to-the-hoop-basketball-png-retro-vintage-sublimation-design-sneaker-4611159506</loc></url>
+<url><loc>https://pnglogic.com/designs/wildcats-png-wild-cats-sublimation-design-school-spirit-png-mascot-team-shir-4610752660</loc></url>
+<url><loc>https://pnglogic.com/designs/it-was-better-in-the-90-s-svg-png-retro-90s-vintage-design-nostalgic-y2k-shi-4531681934</loc></url>
+<url><loc>https://pnglogic.com/designs/i-can-and-i-will-png-leopard-print-hot-pink-sublimation-design-4607183307</loc></url>
+<url><loc>https://pnglogic.com/designs/built-70-svg-png-70th-birthday-shirt-design-american-flag-original-unrestore-4530539755</loc></url>
+<url><loc>https://pnglogic.com/designs/life-happens-dogs-help-svg-png-dog-mom-svg-dog-lover-gift-funny-dog-quote-cr-4529907463</loc></url>
+<url><loc>https://pnglogic.com/designs/coffee-weather-png-leopard-plaid-faux-embroidery-sublimation-design-coquette-4605893047</loc></url>
+<url><loc>https://pnglogic.com/designs/game-day-basketball-png-faux-embroidery-patch-sublimation-design-leopard-cam-4605857421</loc></url>
+<url><loc>https://pnglogic.com/designs/what-would-dolly-do-png-retro-bubble-letters-cowgirl-hat-sublimation-design-4579014262</loc></url>
+<url><loc>https://pnglogic.com/designs/basketball-png-faux-embroidery-basketball-design-orange-black-checkered-polk-4604466155</loc></url>
+<url><loc>https://pnglogic.com/designs/red-ribbon-week-png-drug-free-awareness-shirt-design-school-spirit-week-red-4592744465</loc></url>
+<url><loc>https://pnglogic.com/designs/helping-tiny-humans-do-big-things-svg-png-teacher-shirt-design-daycare-provi-4534487223</loc></url>
+<url><loc>https://pnglogic.com/designs/dolly-parton-quotes-png-if-you-see-somebody-without-a-smile-give-em-yours-pn-4582605183</loc></url>
+<url><loc>https://pnglogic.com/designs/vintage-rocky-mountains-colorado-png-designs-download-png-4503866959</loc></url>
+<url><loc>https://pnglogic.com/designs/i-don-t-match-energy-i-shut-the-power-off-png-coquette-bow-png-leopard-print-4601171365</loc></url>
+<url><loc>https://pnglogic.com/designs/red-ribbon-week-png-coquette-bow-sublimation-design-drug-free-shirt-png-retr-4600465234</loc></url>
+<url><loc>https://pnglogic.com/designs/breast-cancer-awareness-png-pink-ribbon-dandelion-sublimation-design-togethe-4592122382</loc></url>
+<url><loc>https://pnglogic.com/designs/deviled-eggs-png-count-your-blessings-not-how-many-deviled-eggs-i-m-eating-f-4599728566</loc></url>
+<url><loc>https://pnglogic.com/designs/asphalt-cowboy-png-svg-trucker-dad-shirt-design-semi-truck-driver-distressed-4554427424</loc></url>
+<url><loc>https://pnglogic.com/designs/hello-2027-svg-png-coquette-bow-happy-new-year-shirt-design-girly-pink-new-y-4598698837</loc></url>
+<url><loc>https://pnglogic.com/designs/just-here-for-the-pie-and-family-drama-png-funny-thanksgiving-shirt-design-p-4598554035</loc></url>
+<url><loc>https://pnglogic.com/designs/you-look-like-the-4th-of-july-png-funny-groovy-retro-patriotic-sublimation-d-4523429135</loc></url>
+<url><loc>https://pnglogic.com/designs/count-your-blessings-not-how-many-deviled-eggs-i-m-eating-png-funny-thanksgi-4591911741</loc></url>
+<url><loc>https://pnglogic.com/designs/custom-mascot-png-personalized-team-mascot-design-school-spirit-png-custom-t-4594489311</loc></url>
+<url><loc>https://pnglogic.com/designs/gobble-gobble-png-thanksgiving-sublimation-design-retro-turkey-png-colorful-4594020583</loc></url>
+<url><loc>https://pnglogic.com/designs/pour-yourself-a-cup-of-ambition-png-retro-coffee-quote-design-vintage-moka-p-4564595278</loc></url>
+<url><loc>https://pnglogic.com/designs/iced-coffee-sunshine-png-sublimation-design-retro-vintage-coffee-clipart-ins-4519771317</loc></url>
+<url><loc>https://pnglogic.com/designs/seashell-png-beach-shirt-design-summer-graphic-png-ocean-lover-gift-sea-shel-4516652148</loc></url>
+<url><loc>https://pnglogic.com/designs/breast-cancer-boxing-gloves-png-coquette-bow-pink-ribbon-awareness-fight-lik-4592726996</loc></url>
+<url><loc>https://pnglogic.com/designs/usa-png-file-seersucker-stripes-stars-patriotic-clipart-4th-of-july-sublimat-4518922704</loc></url>
+<url><loc>https://pnglogic.com/designs/pray-first-overthink-later-faith-quote-svg-png-religious-prayer-shirt-design-4592082089</loc></url>
+<url><loc>https://pnglogic.com/designs/football-helmet-png-rhinestone-bling-football-png-game-day-png-football-mom-4591964674</loc></url>
+<url><loc>https://pnglogic.com/designs/football-mascot-svg-png-bundle-retro-varsity-helmet-design-team-sport-shirt-4542737040</loc></url>
+<url><loc>https://pnglogic.com/designs/tough-guys-wear-pink-png-breast-cancer-awareness-sublimation-design-pink-rib-4589839339</loc></url>
+<url><loc>https://pnglogic.com/designs/hope-strength-love-png-breast-cancer-awareness-pink-ribbon-grunge-hearts-hib-4589755317</loc></url>
+<url><loc>https://pnglogic.com/designs/teacher-breast-cancer-awareness-png-pink-ribbon-pencil-crayon-apple-coquette-4589750902</loc></url>
+<url><loc>https://pnglogic.com/designs/thankful-svg-png-buffalo-plaid-polka-dot-floral-letters-thanksgiving-shirt-d-4588926947</loc></url>
+<url><loc>https://pnglogic.com/designs/thankful-svg-png-sublimation-cut-file-cricut-digital-download-4588577474</loc></url>
+<url><loc>https://pnglogic.com/designs/in-october-we-wear-pink-png-svg-breast-cancer-awareness-month-breast-cancer-4588540793</loc></url>
+<url><loc>https://pnglogic.com/designs/seconds-obviously-png-funny-foodie-shirt-design-thanksgiving-sublimation-ret-4588307190</loc></url>
+<url><loc>https://pnglogic.com/designs/overstimulated-still-showing-up-png-leopard-bow-coquette-sublimation-mental-4588284958</loc></url>
+<url><loc>https://pnglogic.com/designs/schools-out-for-summer-png-preppy-last-day-of-school-png-striped-smiley-face-4515702845</loc></url>
+<url><loc>https://pnglogic.com/designs/4th-of-july-png-usa-png-american-png-bow-trendy-png-graphic-tee-png-4515357809</loc></url>
+<url><loc>https://pnglogic.com/designs/breast-cancer-awareness-png-pink-ribbon-sublimation-stronger-braver-together-4587671832</loc></url>
+<url><loc>https://pnglogic.com/designs/pink-out-football-png-breast-cancer-awareness-sublimation-pink-ribbon-footba-4587347231</loc></url>
+<url><loc>https://pnglogic.com/designs/dolly-parton-quotes-png-if-you-see-somebody-without-a-smile-give-em-yours-pn-4582681646</loc></url>
+<url><loc>https://pnglogic.com/designs/personalized-football-cheer-png-svg-custom-team-name-black-white-pink-cheerl-4556562961</loc></url>
+<url><loc>https://pnglogic.com/designs/9-11-never-forget-png-we-remember-patriot-day-design-september-11-memorial-a-4556022251</loc></url>
+<url><loc>https://pnglogic.com/designs/my-train-of-thought-left-without-me-png-svg-funny-sarcastic-quote-design-adh-4558881694</loc></url>
+<url><loc>https://pnglogic.com/privacy-policy</loc></url>
 </urlset>
