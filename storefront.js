@@ -4,7 +4,7 @@
   if(header&&nav&&!document.querySelector('.topbar')){
     const top=document.createElement('div');
     top.className='topbar';
-    top.textContent='DIGITAL PNG DESIGNS · ETSY CHECKOUT · SUBLIMATION & DTF';
+    top.textContent='High-Quality PNG Designs · Instant Download on Etsy (MMMuseDigital)';
     header.parentNode.insertBefore(top,header);
   }
   if(nav&&!document.querySelector('.site-search')){
@@ -13,7 +13,7 @@
     form.action='/sublimation-designs';
     form.method='get';
     form.setAttribute('role','search');
-    form.innerHTML='<label><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Search 100 PNG designs" aria-label="Search PNG designs" autocomplete="off"></label>';
+    form.innerHTML='<label><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Search PNG designs…" aria-label="Search PNG designs" autocomplete="off"></label>';
     const etsy=nav.querySelector(':scope > a.outline');
     if(etsy) nav.insertBefore(form,etsy); else nav.appendChild(form);
   }
