@@ -18,6 +18,17 @@
     if(etsy) nav.insertBefore(form,etsy); else nav.appendChild(form);
   }
 
+  const detail=document.querySelector('.detail');
+  if(detail&&!detail.querySelector('.detailfacts')){
+    const cta=detail.querySelector('.primary.large');
+    if(cta){
+      const facts=document.createElement('div');
+      facts.className='detailfacts';
+      facts.innerHTML='<span><strong>Digital</strong><small>download</small></span><span><strong>Etsy</strong><small>secure checkout</small></span><span><strong>Listing</strong><small>file & license details</small></span>';
+      cta.insertAdjacentElement('afterend',facts);
+    }
+  }
+
   const field=document.querySelector('#catalog-search');
   const cards=[...document.querySelectorAll('[data-search]')];
   const count=document.querySelector('#result-count');
