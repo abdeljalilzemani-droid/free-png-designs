@@ -188,12 +188,7 @@
               page_path:path,
               destination:u.origin+u.pathname
             });
-            if(metaActive && choice==='yes' && typeof window.fbq==='function'){
-              fbq('track','InitiateCheckout',{
-                content_ids:productId?[productId]:undefined,
-                content_type:'product'
-              });
-            }
+            // Outbound visits are not confirmed checkout or purchase events.
           }
         }catch{}
         if(el.hasAttribute('download')){
