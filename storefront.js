@@ -36,8 +36,9 @@
   if(field){
     const q=new URLSearchParams(location.search).get('q');
     if(q&&!field.value) field.value=q;
+    const synonyms={mama:'mom',mum:'mom',mother:'mom',valentines:'valentine',teachers:'teacher',schools:'school',bundles:'bundle',bows:'bow'};
     function render(){
-      const words=field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const words=field.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(w=>synonyms[w]||w);
       let n=0;
       for(const c of cards){
         c.hidden=!words.every(w=>c.dataset.search.includes(w));
@@ -47,6 +48,8 @@
       if(empty) empty.hidden=n!==0;
     }
     field.addEventListener('input',render);
+    const clear=document.querySelector('#clear-search');
+    if(clear) clear.addEventListener('click',()=>{field.value='';render();field.focus();});
     render();
   }
 })();
