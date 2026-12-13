@@ -4,7 +4,7 @@
   if(header&&nav&&!document.querySelector('.topbar')){
     const top=document.createElement('div');
     top.className='topbar';
-    top.textContent='High-Quality PNG Designs · Instant Download on Etsy (MMMuseDigital)';
+    top.textContent='★★★★★ 5.0 (14 reviews) · 393 sales on Etsy · Instant Download (MMMuseDigital)';
     header.parentNode.insertBefore(top,header);
   }
   if(nav&&!document.querySelector('.site-search')){
