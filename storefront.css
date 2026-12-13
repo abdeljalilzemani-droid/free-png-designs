@@ -34,3 +34,8 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 #no-results button{min-height:44px;padding:10px 16px;border:1px solid var(--accent);background:#fff;color:var(--accent-dark);font:inherit;font-weight:800;cursor:pointer}
 .licensenote{font-size:13px;color:var(--muted)}
 .licensenote a{color:var(--accent-dark);font-weight:700;text-decoration:underline}
+.cardprice{display:block;margin-top:7px;font-size:17px;font-weight:800}
+.cardprice small{font-size:11px;font-weight:650;color:var(--muted)}
+.detailprice{font-size:26px;font-weight:800;margin:14px 0 4px}
+.detailprice small{font-size:12px;font-weight:650;color:var(--muted)}
+
