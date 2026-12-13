@@ -37,17 +37,44 @@
     const q=new URLSearchParams(location.search).get('q');
     if(q&&!field.value) field.value=q;
     const synonyms={mama:'mom',mum:'mom',mother:'mom',valentines:'valentine',teachers:'teacher',schools:'school',bundles:'bundle',bows:'bow'};
+    const PAGE=24;
+    let shown=PAGE;
+    const grid=cards.length?cards[0].parentElement:null;
+    let moreBtn=null;
+    if(grid&&cards.length>PAGE){
+      const wrap=document.createElement('div');
+      wrap.className='show-more-wrap';
+      moreBtn=document.createElement('button');
+      moreBtn.type='button';
+      moreBtn.className='show-more';
+      moreBtn.addEventListener('click',()=>{shown+=PAGE;render();});
+      wrap.appendChild(moreBtn);
+      grid.insertAdjacentElement('afterend',wrap);
+    }
     function render(){
       const words=field.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(w=>synonyms[w]||w);
-      let n=0;
+      const searching=words.length>0;
+      let n=0,visible=0;
       for(const c of cards){
         c.hidden=!words.every(w=>c.dataset.search.includes(w));
-        if(!c.hidden)n++;
+        if(!c.hidden){
+          n++;
+          const paged=!searching&&visible>=shown;
+          c.classList.toggle('page-hidden',paged);
+          if(!paged)visible++;
+        }else{
+          c.classList.remove('page-hidden');
+        }
       }
       if(count) count.textContent=n+' design'+(n===1?'':'s');
       if(empty) empty.hidden=n!==0;
+      if(moreBtn){
+        const remaining=searching?0:n-visible;
+        moreBtn.hidden=remaining<=0;
+        if(remaining>0) moreBtn.textContent='Show more designs ('+remaining+' more)';
+      }
     }
-    field.addEventListener('input',render);
+    field.addEventListener('input',()=>{shown=PAGE;render();});
     const clear=document.querySelector('#clear-search');
     if(clear) clear.addEventListener('click',()=>{field.value='';render();field.focus();});
     render();
