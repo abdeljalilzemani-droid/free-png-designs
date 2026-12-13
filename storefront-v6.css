@@ -331,3 +331,27 @@ footer{background:#fff;border-top:1px solid var(--line)}
 @media(max-width:1100px){.products,.xproduct-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.xcat-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){.wrap{width:calc(100% - 28px)}.xhero-grid{grid-template-columns:1fr;gap:22px;padding:24px 0}.xhero-art{height:260px}.products,.xproduct-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 10px!important}.brand{font-size:26px}.freepng{padding:24px}}
 .card[hidden],.xproduct[hidden]{display:none!important}
+
+/* ===== v13.1 polish fixes ===== */
+footer .brand{color:var(--org)}
+footer .brand span{color:var(--org)}
+.foot p,.foot .stars{color:#595959}
+.foot a,.footbar a{color:#222!important}
+footer>#pl-cookie-settings{color:#222!important;border-color:#ccc!important}
+footer>a[href="/privacy-policy"]{color:#595959!important}
+.site-search input{border:none!important;outline:none;box-shadow:none}
+.search{box-sizing:border-box;max-width:100%}
+.cardbody{display:block;padding:8px 0 0}
+.xproduct-copy{display:block}
+.card h3,.xproduct h3{min-height:0}
+.buy,.xproduct-etsy{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.xtrending .xproduct-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.xseason-banner{align-items:center}
+.xseason-copy{justify-content:center;padding:40px}
+.xseason-art{height:320px}
+.xseo{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+.xseo h2{grid-column:1/-1}
+.freepng{align-items:start}
+.description{max-width:880px}
+.xhero-copy>p{max-width:none}
+@media(max-width:760px){.xseo{grid-template-columns:1fr}.xtrending .xproduct-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.xseason-art{height:240px}}
