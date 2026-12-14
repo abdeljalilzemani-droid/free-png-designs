@@ -355,3 +355,8 @@ footer>a[href="/privacy-policy"]{color:#595959!important}
 .description{max-width:880px}
 .xhero-copy>p{max-width:none}
 @media(max-width:760px){.xseo{grid-template-columns:1fr}.xtrending .xproduct-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.xseason-art{height:240px}}
+
+/* v13.2 final fixes */
+.site-search label{border:none!important;box-shadow:none!important;padding:6px 4px!important;background:transparent!important}
+.search{width:auto;max-width:100%;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+footer>a[href="/privacy-policy"]{vertical-align:middle}
