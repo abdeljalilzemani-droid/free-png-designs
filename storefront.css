@@ -383,3 +383,5 @@ img{max-width:100%}
 .season-band{background:#fff4ec;border:1px solid #f3ddcb;border-radius:20px;padding:28px;text-align:center}
 
 .stars{color:#ffb400!important;letter-spacing:2px}
+
+a.primary{display:inline-block;background:var(--accent,#f1641e);color:#fff!important;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;margin:4px 4px 4px 0}
