@@ -150,6 +150,10 @@ function enhanceSEO(files,products,t){
  const toolPaths=toolPages.map(t=>t[0]).concat(resizeSizes.map(([w,h])=>`/resize-image-to-${w}x${h}`));
  files["sitemap.xml"]=files["sitemap.xml"].replace("</urlset>",toolPaths.map(u=>`<url><loc>${base}${u}</loc><lastmod>2026-12-14</lastmod></url>`).join("\n")+"\n</urlset>");
 
+
+ // ---- /go/<etsy-id> short redirects (Pinterest/social -> product page) ----
+ for(const pr of products){const target=`https://pnglogic.com${pr.path}?utm_source=pinterest&utm_medium=organic_social&utm_campaign=design_catalog`;files[`go/${pr.id}.html`]=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://pnglogic.com${pr.path}"><meta http-equiv="refresh" content="0;url=${target}"><title>Redirecting…</title></head><body><p>Redirecting to <a href="${target}">the design page</a>…</p><script>location.replace(${JSON.stringify(target)})</script></body></html>`;}
+
  return files;
 }
 
