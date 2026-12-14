@@ -134,3 +134,5 @@ const trending=document.querySelector('.xtrending');if(trending)trending.before(
 })();
 
 (()=>{const f=document.querySelector('footer');if(f&&!f.querySelector('a[href*="pinterest.com/zamaniabdo89"]')){const a=document.createElement('a');a.href='https://www.pinterest.com/zamaniabdo89/';a.target='_blank';a.rel='noopener';a.textContent='📌 Pinterest';a.style.cssText='display:inline-block;margin:8px;font-weight:700';f.appendChild(a);}})();
+
+(()=>{const f=document.querySelector('footer');if(f&&!f.querySelector('a[href="/dpi-calculator"]')){const a=document.createElement('a');a.href='/dpi-calculator';a.textContent='Free DPI & Resize Tools';a.style.cssText='display:inline-block;margin:8px;font-weight:700';f.appendChild(a);}})();
