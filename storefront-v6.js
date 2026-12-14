@@ -132,3 +132,5 @@ const sec=document.createElement('section');sec.className='wrap section seasonal
 sec.innerHTML=`<div class="season-band"><span class="eyebrow">COMING UP</span><h2>${next.n} is in ${days} day${days===1?'':'s'}</h2><p>Get your shirts ready early — browse the collection crafters are buying now.</p><a class="primary" href="${next.u}">Shop ${next.n} designs →</a></div>`;
 const trending=document.querySelector('.xtrending');if(trending)trending.before(sec);
 })();
+
+(()=>{const f=document.querySelector('footer');if(f&&!f.querySelector('a[href*="pinterest.com/zamaniabdo89"]')){const a=document.createElement('a');a.href='https://www.pinterest.com/zamaniabdo89/';a.target='_blank';a.rel='noopener';a.textContent='📌 Pinterest';a.style.cssText='display:inline-block;margin:8px;font-weight:700';f.appendChild(a);}})();
