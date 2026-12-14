@@ -108,3 +108,27 @@ const sec=document.createElement('section');sec.className='wrap section';
 sec.innerHTML='<div class="heading"><h2>Recently Viewed</h2></div><div class="products">'+items.map(p=>`<article class="card"><a class="photo" href="${p.path}"><img src="${p.image.replace('il_fullxfull','il_570xN')}" alt="" loading="lazy" width="600" height="600"></a><div class="cardbody"><h3><a href="${p.path}">${p.title.split(',')[0]}</a></h3><a class="buy" href="${p.path}">View design</a></div></article>`).join('')+'</div>';
 document.querySelector('footer')?.before(sec);}).catch(()=>{});}}
 })();
+
+(()=>{ // Live search suggestions with images
+const input=document.querySelector('.site-search input');if(!input)return;
+const box=document.createElement('div');box.className='live-suggest';box.hidden=true;
+input.closest('.site-search').style.position='relative';input.closest('.site-search').appendChild(box);
+let catalog=null,timer;
+input.addEventListener('input',()=>{clearTimeout(timer);const q=input.value.trim().toLowerCase();
+if(q.length<2){box.hidden=true;return}
+timer=setTimeout(async()=>{if(!catalog){try{catalog=await(await fetch('/catalog.json')).json()}catch{return}}
+const hits=catalog.filter(p=>p.title.toLowerCase().includes(q)).slice(0,6);
+box.innerHTML=hits.length?hits.map(p=>`<a href="${p.path}"><img src="${p.image.replace('il_fullxfull','il_340x270')}" alt="" width="48" height="48" loading="lazy"><span>${p.title.split(',')[0]}</span></a>`).join(''):'<p class="ls-none">No matches — try “valentine” or “basketball mom”</p>';
+box.hidden=false;},180);});
+document.addEventListener('click',e=>{if(!box.contains(e.target)&&e.target!==input)box.hidden=true;});
+})();
+(()=>{ // Seasonal engine: banner for next US occasion
+const now=new Date();const y=now.getFullYear();
+const occasions=[[`${y}-01-01`,'New Year','/new-year-2027-png'],[`${y}-02-14`,"Valentine's Day",'/valentine-png'],[`${y}-03-17`,"St Patrick's Day",'/seasonal-png'],[`${y}-05-10`,"Mother's Day",'/sublimation-designs'],[`${y}-07-04`,'4th of July','/seasonal-png'],[`${y}-09-01`,'Back to School','/teacher-png'],[`${y}-10-31`,'Halloween','/seasonal-png'],[`${y}-11-26`,'Thanksgiving','/seasonal-png'],[`${y}-12-25`,'Christmas','/seasonal-png'],[`${y+1}-01-01`,'New Year','/new-year-2027-png'],[`${y+1}-02-14`,"Valentine's Day",'/valentine-png']];
+const next=occasions.map(([d,n,u])=>({d:new Date(d+'T12:00:00'),n,u})).find(o=>o.d>=now);
+if(!next||location.pathname!=='/')return;
+const days=Math.ceil((next.d-now)/864e5);
+const sec=document.createElement('section');sec.className='wrap section seasonal-engine';
+sec.innerHTML=`<div class="season-band"><span class="eyebrow">COMING UP</span><h2>${next.n} is in ${days} day${days===1?'':'s'}</h2><p>Get your shirts ready early — browse the collection crafters are buying now.</p><a class="primary" href="${next.u}">Shop ${next.n} designs →</a></div>`;
+const trending=document.querySelector('.xtrending');if(trending)trending.before(sec);
+})();
