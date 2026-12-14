@@ -181,6 +181,10 @@
             send('etsy_click',{
               page_path:path,
               product_id:productId,
+              position:el.dataset.position||'link',
+              link_text:(el.textContent||'').trim().slice(0,60),
+              value:el.dataset.price?Number(el.dataset.price):undefined,
+              currency:el.dataset.price?'USD':undefined,
               destination:u.origin+u.pathname
             });
             metaTrack('EtsyOutboundClick',{
