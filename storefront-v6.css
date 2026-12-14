@@ -381,3 +381,5 @@ img{max-width:100%}
 .live-suggest img{border-radius:8px;object-fit:cover}
 .ls-none{padding:12px 14px;margin:0;font-size:14px;color:#666}
 .season-band{background:#fff4ec;border:1px solid #f3ddcb;border-radius:20px;padding:28px;text-align:center}
+
+.stars{color:#ffb400!important;letter-spacing:2px}
