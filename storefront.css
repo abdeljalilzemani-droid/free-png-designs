@@ -374,3 +374,10 @@ img{max-width:100%}
 .filter-hidden{display:none!important}
 .pin-btn{display:inline-flex;align-items:center;gap:6px;margin:10px 0;padding:10px 18px;border:1.5px solid #e60023;color:#e60023;border-radius:999px;font-weight:700;text-decoration:none}
 .pin-btn:hover{background:#e60023;color:#fff}
+
+.live-suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid #e5e0da;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.16);z-index:60;overflow:hidden}
+.live-suggest a{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#222;text-decoration:none;font-size:14px}
+.live-suggest a:hover{background:#faf6f2}
+.live-suggest img{border-radius:8px;object-fit:cover}
+.ls-none{padding:12px 14px;margin:0;font-size:14px;color:#666}
+.season-band{background:#fff4ec;border:1px solid #f3ddcb;border-radius:20px;padding:28px;text-align:center}
